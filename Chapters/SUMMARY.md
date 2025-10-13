@@ -1,6 +1,9 @@
 # Summary
 
-- [Flux, Redux, and SwiftUI](./Chapter-00.md)
+[Flux, Redux, and SwiftUI](./Chapter-00.md)
+
+---
+
 - [ImmutableData](./Chapter-01.md)
 - [ImmutableUI](./Chapter-02.md)
 - [CounterData](./Chapter-03.md)
