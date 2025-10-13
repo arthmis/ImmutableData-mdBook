@@ -1,0 +1,659 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>ImmutableData - ImmutableData</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">ImmutableData</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="immutabledata"><a class="header" href="#immutabledata">ImmutableData</a></h1>
+<p>Before we open Xcode and start working, let’s begin with a little strategy and philosophy about what we are trying to build and how we plan to build it.</p>
+<p>This tutorial project is meant to be “hands on”: instead of giving you the infra and then showing you how to use it, we start by building the infra from scratch <em>à la</em> [<em>Build Yourself a Redux</em>]<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. After building the <em>infra</em> together, we shift our attention to building <em>products</em> with that infra.</p>
+<p>We have a few principles we want to keep in mind while engineering together:</p>
+<ul>
+<li>
+<p>We write code from scratch. There will be a few times that we present the option to import a new open-source library or external dependency, but these are for specialized tasks, like building a local HTTP server to simulate a network response, or specialized data structures for improving performance at scale. The core <code>ImmutableData</code> infra does not require any external dependencies: it’s just you and the Apple SDK.</p>
+</li>
+<li>
+<p>We prefer simple code instead of less code. We are not optimizing for total lines of code when we work. We are optimizing for clearly communicating to engineers what this code is doing. We want to choose efficient data structures and algorithms, but we don’t look for opportunities to write “clever” code if simple code runs at the same time and space complexity.</p>
+</li>
+<li>
+<p>Our infra should be lightweight, and the API our products use to communicate with that infra should also be lightweight. We aren’t trying to “fight the framework” with syntax or design that feels out of place with “traditional” SwiftUI applications. Our goal is to teach a new way of thinking about state management and data flow for SwiftUI. That does not mean you should have to un-learn or throw away the knowledge you already have. Most of what you already know will transfer over to this “new” way of thinking about things. You already know how to put SwiftUI on screen; what we’re teaching is a new way of getting the events <em>out</em> of SwiftUI and turning those events into transformations on your state.</p>
+</li>
+<li>
+<p>Our <code>ImmutableData</code> infra will deploy to any Apple platform that supports SwiftUI. To save ourselves some time, our sample application products will build SwiftUI optimized only for macOS. Learning how to build SwiftUI in a way that is optimized for multiple platforms is an important skill, but this is orthogonal to our goal of teaching a new way of thinking about state management and data flow. You are welcome to use our macOS sample application products as a starting point if you would like to build SwiftUI products that are also optimized for iOS, iPadOS, tvOS, visionOS, or watchOS.</p>
+</li>
+<li>
+<p>We write code that is testable, but we don’t teach you how to write tests. We like unit testing,[^2]<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">2</a></sup> but we understand that some of you might have different opinions or learning styles when it comes to engineering. Instead of teaching engineers how to build this infra and these products <em>and</em> the tests that go along with them, we give engineers the opportunity to write as many tests as they choose. The <code>main</code> branch and the <code>chapter</code> branches of the <a href="https://github.com/Swift-ImmutableData/ImmutableData-Samples"><code>ImmutableData-Samples</code></a> repo contain the completed tests. You are welcome to reference our tests if you would like to see for yourself how an engineer might test a product built on <code>ImmutableData</code>.</p>
+</li>
+<li>
+<p>This project is intended to be completed linearly: from beginning to end. You are welcome to complete every chapter at your own pace, but each chapter will build on what we learned previously. If you skip ahead, you might lose some important context or insight and the tutorial might be more challenging than we intended.</p>
+</li>
+</ul>
+<p>After completing this tutorial, we will have built multiple Swift Modules together. These modules are our “infra”, the shared libraries that are used to build sample applications, and our “products”, the sample applications that depend on our shared libraries. Here is what we are going to build:</p>
+<ul>
+<li><code>ImmutableData</code>: This is the “data” infra module to power our <code>ImmutableData</code> architecture. This module builds the <code>Store</code> where we save our global application state.</li>
+<li><code>ImmutableUI</code>: This is the “UI” infra module that we use to read from and write to our <code>Store</code> from SwiftUI.</li>
+<li><code>Counter</code>: This is a sample application product similar to a “Hello World” for our <code>ImmutableData</code> architecture. This application is very simple, but is good practice to see the architecture in action before we build more complex products.</li>
+<li><code>Animals</code>: This is a sample application product cloning the Animals SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">3</a></sup> The application from Apple demonstrates how to read and write model data to a SwiftData store. We rebuild this application using the <code>ImmutableData</code> infra and architecture. In addition to persisting data on disk across app launches, we also demonstrate how the <code>ImmutableData</code> architecture can read and write model data to a remote server.</li>
+<li><code>Quakes</code>: This is a sample application product cloning the Quakes SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-5-1"><a href="#footnote-5">4</a></sup> The application from Apple demonstrates fetching data from a remote server and caching that data locally using SwiftData. We rebuild this application using the <code>ImmutableData</code> infra and architecture.</li>
+</ul>
+<p>We’re almost ready to get started. The recommended approach is to clone the <code>ImmutableData-Samples</code> repo and checkout the <code>chapter-00</code> branch. From this commit, you have the option to open <code>Workspace.xcworkspace</code> for a starting point to begin our engineering. The workspace is a collection of modules and application projects. To save ourselves some time and stay focused on teaching the <code>ImmutableData</code> architecture, these modules and application projects are already configured with the correct dependencies between each other. When it is time to add new types to a module, all we have to do is add a new file in the correct place.</p>
+<p>Every chapter in this tutorial is focused on a different module. Think of these like a series of pair-programming sessions. Once you open the Workspace from the <code>ImmutableData-Samples</code> repo, we can focus our attention on the module we work through in that chapter.</p>
+<p>Once you clone the <code>ImmutableData-Samples</code> repo locally, you have the option to view the completed project from the latest <code>main</code> commit. You also have the option to view the completed work for every chapter: the <code>chapter-01</code> branch contains all the work needed to complete <code>Chapter 01</code> in the book. Referencing the repo as you complete chapters also gives you the opportunity to view the complete unit tests which you have the option to use as a starting point for writing unit tests against the <code>ImmutableData</code> architecture in your own products.</p>
+<h2 id="store"><a class="header" href="#store">Store</a></h2>
+<p>The <code>Store</code> class will save the current state of our data models. Our <code>Store</code> class is a long-lived object. You might think of a <code>Store</code> as behaving similar in some ways to a <code>ModelContext</code> from SwiftData. Unlike <code>ModelContext</code>, we expect applications to build just one <code>Store</code> instance for every app lifecycle, but you can create multiple instances when testing.</p>
+<p>Our <code>Store</code> instance will be our “source of truth” for all global state in our application. This does <em>not</em> mean our <code>Store</code> instance will need to be the source of truth for ephemeral, local, or component state. Building our sample applications will give us practice choosing what state belongs in <code>Store</code> and what state can be saved directly in our SwiftUI component tree.</p>
+<p>Before we write some code, let’s learn a little more about some of the basic types that we use to model and transform our global state over time. Our <code>ImmutableData</code> architecture is inspired by Flux and Redux. While we do not assume any prior experience with Flux and Redux before beginning this tutorial, you might want to familiarize yourself with the basic ideas behind these architectures before we build <code>ImmutableData</code>. We recommend [<em>The Case for Flux</em>]<sup class="footnote-reference" id="fr-6-1"><a href="#footnote-6">5</a></sup> by Dan Abramov and [<em>A Cartoon Intro to Redux</em>]<sup class="footnote-reference" id="fr-7-1"><a href="#footnote-7">6</a></sup> by Lin Clark to learn more.</p>
+<h3 id="state"><a class="header" href="#state">State</a></h3>
+<p>Our <code>Store</code> class is responsible for saving a State value: this is the source of truth for all global state at a moment in time. This data model is a graph of immutable data structures: we build State by composing Swift value types like <code>struct</code> and <code>enum</code>.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow in SwiftUI Part One
+  accDescr: Our view is a function of state.
+  State --&gt; View
+</code></pre>
+<p>In SwiftUI, our View can be thought of as a function of State. Our components define a <code>body</code> property to construct a declarative description of our UI at this moment in time. It is the responsibility of the infra engineer building SwiftUI to map those declarative descriptions to View objects. When our State updates, our component recomputes our <code>body</code> property.</p>
+<p>For this chapter, our State value is where we keep global state. We continue to keep local state saved directly in our component tree. Suppose we were building an application similar to the Contacts application on macOS. A <code>Person</code> data model might represent one person in our application. A customer opening our application would expect changes to their saved contacts to persist across app launches. A customer would also expect that opening their saved contacts in multiple windows would display the same contacts. This implies that our <code>Person</code> data models are what we call global state. While our customer opens their saved contacts in multiple windows, our customer has the ability to display the same contacts in different ways. One window may sort contacts by first name, another window may sort contacts by last name, and another window may filter contact names with a matching substring. These are examples of local state. This state will be saved in our SwiftUI component tree using the conventional patterns (like <code>SwiftUI.State</code> and <code>SwiftUI.Binding</code>) you are already familiar with.</p>
+<p>When we build our sample application products, we will see how we build different State types which are customized for specific product domains. For now, our goal is to build an infra generalized across <em>any</em> State type; we build infra in a way that can be shared across multiple products.</p>
+<p>Our State serves a similar role as the State type in Redux.<sup class="footnote-reference" id="fr-8-1"><a href="#footnote-8">7</a></sup></p>
+<h3 id="action"><a class="header" href="#action">Action</a></h3>
+<p>In a SwiftUI application using SwiftData, our data models were objects that could be mutated directly from our component tree using imperative logic. Let’s try and “think declaratively” and rebuild our mental model for mapping important events to transformations on our source of truth.</p>
+<p>Using SwiftData, you might build a Contacts application that displays a detail component for one person. This detail component might have the ability to add or edit information on one person. You might have the ability to add or edit an email address, a phone number, or a name. These user events are then mapped at the component level to imperative instructions on the <code>Person</code> reference. Your “functional” and “declarative” programming model for building and updating this component tree with SwiftUI is then paired with a “object-oriented” and “imperative” programming model for building and updating your graph of data models with SwiftData.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow in SwiftUI Part Two
+  accDescr: Data flows from action to state, and from state to view.
+  Action --&gt; State
+  State --&gt; View
+  View --&gt; Action
+</code></pre>
+<p>In applications built from SwiftUI, we want data to flow in one direction: this helps product engineers write code that is simple, predictable, easy to reason about, and easy to make changes to. We pass our State to our Component to render a View. Our View responds to a User Event with an Action. Our Action performs a mutation on our State. Our new State then updates our Components to render a new View.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow in SwiftUI Part Three
+  accDescr: Data flows from action to state causing a mutation, and from state to view causing an update.
+  Action -- Mutation --&gt; State
+  State -- Updates --&gt; View
+  View --&gt; Action
+</code></pre>
+<p>Let’s think through one important step: How exactly does an Action perform a mutation on our State? The earliest public demos of React built a simple application to increment and decrement an integer value. The earliest public demos of SwiftUI built a simple application to toggle a boolean value. What these early demos have in common is that our View responds to a User Event with an imperative mutation. The product engineer building the component builds the imperative logic to mutate State directly in the component itself.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow in SwiftUI Part Four
+  accDescr: Data flows from view to state causing a mutation, and from state to view causing an update.
+  State -- Updates --&gt; View
+  View -- Mutation --&gt; State
+</code></pre>
+<p>At this point, we are leveraging a functional and declarative programming model for building and updating our component tree, but we are leveraging an object-oriented and imperative programming model for building and updating our global state.</p>
+<p>Our approach for building the <code>ImmutableData</code> architecture is inspired by Flux and Redux. Instead of our component tree mutating our global state with imperative logic, our component tree <em>declares</em> when user events happen. At the data layer of our products, these user events then become the imperative instructions that lead to a transformation of global state.</p>
+<p>Our user events, such as a SwiftUI button component being tapped, are instances of Action types, but Action types are not limited to user events. Action types could represent system events like a location alert when moving your device, server events like an incoming push notification or web-socket message, or other events like timers.</p>
+<p>We model Action types as immutable data structures. Our Action types can contain context and payloads that carry information from the component tree. When thinking about Action types, try not to think about Action types as “replacements” for imperative mutations on state. An Action type declares an event that just took place; we map that event to a transformation on state using our next type.</p>
+<p>Similar to State, we build our infra generalized across any Action type; we will see concrete examples of what Action values look like when we build our sample application products.</p>
+<p>Our Action serves a similar role as the Action type in Redux.<sup class="footnote-reference" id="fr-9-1"><a href="#footnote-9">8</a></sup></p>
+<h3 id="reducer"><a class="header" href="#reducer">Reducer</a></h3>
+<p>When our Actions were imperative mutations, the product engineer building the component builds the imperative logic to mutate State directly in the component itself. When our Actions are declarative, we still need some place to define that imperative logic.</p>
+<p>Let’s think back to our mental model for Views: our View can be thought of as a function of State. Let’s think about a similar approach for State. If we pair a State with an Action, let’s construct a function to define the imperative logic we need to transform our State.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow through Reducers
+  accDescr: Our reducer maps from a State and an Action to a new State.
+  oldState[State] --&gt; Reducer
+  Action --&gt; Reducer
+  Reducer --&gt; newState[State]
+</code></pre>
+<p>Our Reducer is a pure function with no side effects that maps from a State and an Action to a new State.</p>
+<p>This is the “Fundamental Theorem of <code>ImmutableData</code>” and the most important concept in Redux. The job of a Reducer is to use Action values to transform State over time. Because our State is an immutable value type, we don’t mutate that State in-place; we return a new State value. Because our Reducer is a pure function with no side effects, our Reducer is deterministic, stable, and predictable.</p>
+<p>We can now begin to visualize how the global state of our contacts application is transformed over time. We begin with a State type. This is an immutable value type. Let’s assume every <code>Person</code> in our contacts application is assigned a unique <code>id</code> property. We can then model our global state with a <code>Dictionary</code> where keys are the set of all <code>id</code> properties and values are the set of all <code>Person</code> values.</p>
+<p>We can visualize a person detail component which displays the name of a <code>Person</code> value. Our <code>Person</code> is an immutable value type: unlike a <code>SwiftData.PersistentModel</code>, we don’t have the ability to mutate our global state with imperative logic when the user edits the name in our detail component. Instead, we forward an Action to our Reducer. Our Action tells our Reducer what just happened: “the user did tap the edit person button”. Our Action also tells our Reducer any important information like the <code>id</code> of the <code>Person</code> and new <code>name</code> value. With a <code>Dictionary</code> value as our current source of truth, our Reducer can then transform that source of truth into a new global state: a new <code>Dictionary</code> value.</p>
+<p>Our product engineer will construct the actual Reducer function needed for our product domain. Our infra is generalized across any Reducer function.</p>
+<p>Our Reducer serves a similar role as the Reducer function type in Redux.<sup class="footnote-reference" id="fr-10-1"><a href="#footnote-10">9</a></sup></p>
+<h3 id="store-1"><a class="header" href="#store-1">Store</a></h3>
+<p>Our State and Action types are immutable value types. Our Reducer is a pure function with no side effects. Our global state is displayed across multiple components and even multiple windows; we need a long-lived object to save a State value to represent the state of our system at a moment in time. This will be our <code>Store</code> class.</p>
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Data Flow in ImmutableData
+  accDescr: Data flows from action to store. The store passes the action to a reducer along with the current state of our application. The reducer transforms the current state of our application to a new state. The new state updates the view. The view creates an action on a user event and the cycle continues.
+  Action --&gt; Reducer
+  subgraph Store
+  State --&gt; Reducer
+  end
+  Reducer --&gt; View
+  View --&gt; Action
+</code></pre>
+<p>Here are some of the basic behaviors we want a <code>Store</code> class to implement:</p>
+<ul>
+<li>We want to save a State value to represent the state of our system at a moment in time.</li>
+<li>We want to give product engineers the ability to dispatch an Action value when an important event occurs. The current state of our system and the action are passed to a Reducer to determine the next state of our system.</li>
+<li>We want to give product engineers the ability to select an arbitrary slice of state at a moment in time and apply an arbitrary transformation to that slice of state.</li>
+<li>We want to give product and infra engineers the ability to listen as new Action values are dispatched to the <code>Store</code>.</li>
+</ul>
+<p>With these four behaviors, we can build a whole new architecture for delivering global state to SwiftUI. We can build an architecture that is predictable, testable, and scalable.</p>
+<p>Our <code>Store</code> serves a similar role as the <code>Store</code> type in Redux.<sup class="footnote-reference" id="fr-11-1"><a href="#footnote-11">10</a></sup></p>
+<hr />
+<p>We’re ready to start engineering. Let’s open <code>Workspace.xcworkspace</code> and build our first type. Select the <code>ImmutableData</code> package and add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Store.swift</code>:</p>
+<pre><code class="language-text">ImmutableData
+├── Sources
+│   └── ImmutableData
+│       ├── ImmutableData.swift
+│       └── Store.swift
+└── Tests
+    └── ImmutableDataTests
+        └── ImmutableDataTests.swift
+</code></pre>
+<p>Here’s the first step to building our <code>Store</code>:</p>
+<pre><code class="language-swift">//  Store.swift
+
+@MainActor final public class Store&lt;State, Action&gt; : Sendable where State : Sendable, Action : Sendable {
+  private var state: State
+  private let reducer: @Sendable (State, Action) throws -&gt; State
+  
+  public init(
+    initialState state: State,
+    reducer: @escaping @Sendable (State, Action) throws -&gt; State
+  ) {
+    self.state = state
+    self.reducer = reducer
+  }
+}
+</code></pre>
+<p>Our <code>Store</code> is a class with two generic type parameters: <code>State</code> and <code>Action</code>. The only constraints we make on <code>State</code> and <code>Action</code> are both types must be <code>Sendable</code>. Our State and Action will always be immutable value types, but we lack an easy ability to formalize this constraint in Swift 6.0.</p>
+<p>Our UI component tree will select arbitrary slices of state to display from our <code>Store</code>. These operations will be synchronous and blocking. Isolating our <code>Store</code> to <code>MainActor</code> gives us an easy way to pass values to component <code>body</code> properties which are also isolated to <code>MainActor</code>.</p>
+<p>Our <code>Store</code> initializer takes two parameters: a State and a Reducer. Our sample application products will use this initializer to customize their <code>Store</code> for their own domain. A contacts application would have a different <code>initialState</code> value than a photo library application. A photo library application would have a different Reducer than a contacts application. This <code>Store</code> class is flexible and composable; we can use the same implementation across all our sample application products without subclassing.</p>
+<h2 id="dispatcher"><a class="header" href="#dispatcher">Dispatcher</a></h2>
+<p>Let’s think back to the four behaviors we wanted for our <code>Store</code>. We already have a type that represents the state of our system: we define <code>state</code> as a variable that can change over time. Let’s work on the ability to dispatch an Action when an important event occurs.</p>
+<p>Before adding functionality to our <code>Store</code> class, let’s begin by defining our new function in a protocol. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Dispatcher.swift</code>.</p>
+<p>Here is what our new <code>Dispatcher</code> protocol looks like to dispatch an Action when an important event occurs:</p>
+<pre><code class="language-swift">//  Dispatcher.swift
+
+public protocol Dispatcher&lt;Action&gt; : Sendable {
+  associatedtype Action : Sendable
+  
+  @MainActor func dispatch(action: Action) throws
+}
+</code></pre>
+<p>We can now switch back to <code>Store</code> and adopt this new protocol:</p>
+<pre><code class="language-swift">//  Store.swift
+
+extension Store : Dispatcher {
+  public func dispatch(action: Action) throws {
+    self.state = try self.reducer(self.state, action)
+  }
+}
+</code></pre>
+<p>The <code>Dispatcher</code> protocol is at the heart of the <code>ImmutableData</code> architecture. This function is the “funnel” that all transformations on global state must pass through.</p>
+<p>The <code>dispatch(action:)</code> function serves a similar role as the <code>dispatch(action)</code> function in Redux.<sup class="footnote-reference" id="fr-12-1"><a href="#footnote-12">11</a></sup></p>
+<p>Consistent with the philosophy from Redux, our Reducer functions are pure functions and free of side effects. Our Reducer functions are also synchronous and blocking. What if we <em>did</em> want to perform some asynchronous work or side effects along with the work our Reducer performs to transform state? How would this architecture scale to products that need to fetch data from a server or persist data to a local database?</p>
+<p>We adopt two different approaches from Redux for managing asynchronous work and side effects: <em>Thunks</em> and <em>Listeners</em>. For now, let’s focus on Thunks; we will cover Listeners in a later section.</p>
+<p>Suppose we build our contacts application to perform a network fetch for saved contacts from a remote server. When the remote server returns an array of contacts, we save those contacts as <code>Person</code> instances in our State. Our Reducer is not an appropriate place for asynchronous logic, we must perform our network fetch before we dispatch an Action value with the contacts returned by our remote server. We still would like a way to define the work to perform a network fetch together with the work to dispatch an Action when that network fetch returns. This is what we think of as a Thunk.<sup class="footnote-reference" id="fr-13-1"><a href="#footnote-13">12</a></sup></p>
+<p>Our <code>Dispatcher</code> currently accepts an Action. What we would like is the ability to also pass a Thunk closure. This closure could perform synchronous or asynchronous work that includes side effects that would not be appropriate for our Reducer. Here is how we define these new functions:</p>
+<pre><code class="language-swift">//  Dispatcher.swift
+
+public protocol Dispatcher&lt;State, Action&gt; : Sendable {
+  associatedtype State : Sendable
+  associatedtype Action : Sendable
+  associatedtype Dispatcher : ImmutableData.Dispatcher&lt;Self.State, Self.Action&gt;
+  associatedtype Selector : ImmutableData.Selector&lt;Self.State&gt;
+  
+  @MainActor func dispatch(action: Action) throws
+  @MainActor func dispatch(thunk: @Sendable (Self.Dispatcher, Self.Selector) throws -&gt; Void) rethrows
+  @MainActor func dispatch(thunk: @Sendable (Self.Dispatcher, Self.Selector) async throws -&gt; Void) async rethrows
+}
+</code></pre>
+<p>Here is how we adopt these functions in our <code>Store</code>:</p>
+<pre><code class="language-swift">//  Store.swift
+
+extension Store : Dispatcher {
+  public func dispatch(action: Action) throws {
+    self.state = try self.reducer(self.state, action)
+  }
+  
+  public func dispatch(thunk: @Sendable (Store, Store) throws -&gt; Void) rethrows {
+    try thunk(self, self)
+  }
+  
+  public func dispatch(thunk: @Sendable (Store, Store) async throws -&gt; Void) async rethrows {
+    try await thunk(self, self)
+  }
+}
+</code></pre>
+<p>Our <code>thunk</code> closures accept two parameters: a <code>Dispatcher</code> and a <code>Selector</code>. Once we define a <code>thunk</code> closure, we can then select slices of state, dispatch actions, and even choose to dispatch new <code>thunk</code> closures.</p>
+<p>Giving our <code>Dispatcher</code> the ability to accept these <code>thunk</code> closures is a powerful alternative to dispatching Action values, but there is a philosophical shift in our thinking taking place that will limit how and where we use this ability. One of our goals in building the <code>ImmutableData</code> architecture is to think declaratively from our UI component tree. Our <code>thunk</code> closures are units of <em>imperative</em> logic. We will see places in our sample application products where we do want this ability, but it will not be from our UI component tree. Our UI component tree will continue to dispatch Action values. Instead of our UI component tree telling our data layer <em>how</em> to behave when an important event occurs, we continue to dispatch Action values to tell our data layer <em>when</em> an important event occurs and <em>what</em> that event was. Before we finish building our <code>Store</code>, we will explore how Listeners will work together with Thunks to factor imperative logic out of our UI component tree.</p>
+<p>Our <code>dispatch(thunk:)</code> functions serve a similar role as the <code>Thunk</code> middleware in Redux.<sup class="footnote-reference" id="fr-14-1"><a href="#footnote-14">13</a></sup></p>
+<h2 id="selector"><a class="header" href="#selector">Selector</a></h2>
+<p>Our <code>state</code> is still a private property. We have the ability to transform our State over time with our Reducer, but we also need a way for our UI component tree to select slices of state for displaying to the user. Let’s add this new function in a protocol. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Selector.swift</code>.</p>
+<p>Here is what our <code>Selector</code> protocol looks like:</p>
+<pre><code class="language-swift">//  Selector.swift
+
+public protocol Selector&lt;State&gt; : Sendable {
+  associatedtype State : Sendable
+  
+  @MainActor func select&lt;T&gt;(_ selector: @Sendable (Self.State) -&gt; T) -&gt; T where T : Sendable
+}
+</code></pre>
+<p>Our UI component tree displays data which it “selects” from the current state of our system. This data could be an arbitrary slice of state, such as all contacts with a name beginning with an arbitrary letter. It could be a <em>transformation</em> of a slice of state, such as all contacts sorted by name. Our <code>selector</code> closure will define what data is returned from our <code>Store</code>.</p>
+<p>We can now switch back to <code>Store</code> and adopt this new protocol:</p>
+<pre><code class="language-swift">//  Store.swift
+
+extension Store : Selector {
+  public func select&lt;T&gt;(_ selector: @Sendable (State) -&gt; T) -&gt; T where T : Sendable {
+    selector(self.state)
+  }
+}
+</code></pre>
+<p>As a convenience, there might be times we want to return the complete state of our system with no transformation applied. Here is a convenience function that might be helpful for us:</p>
+<pre><code class="language-swift">//  Selector.swift
+
+extension Selector {
+  @MainActor public var state: State {
+    self.select { state in state }
+  }
+}
+</code></pre>
+<p>As a best practice, we should prefer selecting only the slices of state needed for a UI component to display. Selecting more state than necessary might result in performance penalties where components evaluate their <code>body</code> on <code>state</code> transformations that do not display new data.</p>
+<p>Our <code>selector</code> closures serve a similar role as <code>Selector</code> functions in Redux.<sup class="footnote-reference" id="fr-15-1"><a href="#footnote-15">14</a></sup></p>
+<h2 id="streamer"><a class="header" href="#streamer">Streamer</a></h2>
+<p>The final piece to our <code>Store</code> class will be the ability for product and infra engineers to listen as Action values are dispatched to our <code>Store</code>.</p>
+<p>Our contacts application might launch and display an empty <code>List</code> component. To display <code>Person</code> instances in this <code>List</code>, we might need to perform a network fetch. While <code>thunk</code> closures do give us an ability for UI components to perform asynchronous work when an important event occurs, we want to think declaratively: we want to tell our data layer <em>what</em> just happened; not <em>how</em> it should transform State.</p>
+<p>Our solution will be for our UI component tree to continue dispatching Action values to our <code>Store</code>. Since we don’t give our Reducer the ability to perform asynchronous work or side effects, we build asynchronous work or side effects in a <code>Listener</code> class. Our <code>Listener</code> receives Action values as they are dispatched to the <code>Store</code>, then has the ability to perform asynchronous work or side effects by passing a <code>thunk</code> closure back to the <code>Store</code>.</p>
+<p>We will see examples of <code>Listener</code> types when we build our sample application products. For now, let’s focus on the ability to stream our updates to an arbitrary <code>Listener</code>. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Streamer.swift</code>.</p>
+<p>Here is what our <code>Streamer</code> protocol will look like:</p>
+<pre><code class="language-swift">//  Streamer.swift
+
+public protocol Streamer&lt;State, Action&gt; : Sendable {
+  associatedtype State : Sendable
+  associatedtype Action : Sendable
+  associatedtype Stream : AsyncSequence, Sendable where Self.Stream.Element == (oldState: Self.State, action: Self.Action)
+  
+  @MainActor func makeStream() -&gt; Self.Stream
+}
+</code></pre>
+<p>Our <code>makeStream</code> function returns an <code>AsyncSequence</code>. Every element returned by this <code>AsyncSequence</code> is a tuple with a State and an Action. When we dispatch an Action to our <code>Store</code>, we will pass that Action to our Reducer before we notify our <code>Listener</code> types with this <code>Stream</code>. Our <code>Stream</code> elements include the previous State of our system — before we returned from our Reducer — along with the Action that was dispatched. Our listeners will then have the ability to compare the previous State of our system with our current State and perform conditional logic: an example might be checking that a <code>status</code> value has changed from <code>nil</code> to <code>pending</code> before beginning a network fetch.</p>
+<p>Our <code>Streamer</code> serves a similar role as the <code>Listener</code> middleware in Redux.<sup class="footnote-reference" id="fr-16-1"><a href="#footnote-16">15</a></sup></p>
+<p>Before we adopt the <code>Streamer</code> in our <code>Store</code> class, we need a helper class for creating new streams and disposing of old streams when they are no longer needed. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>StreamRegistrar.swift</code>.</p>
+<p>Here is our <code>StreamRegistrar</code> class:</p>
+<pre><code class="language-swift">//  StreamRegistrar.swift
+
+@MainActor final class StreamRegistrar&lt;Element&gt; : Sendable where Element : Sendable {
+  private var count = 0
+  private var dictionary = Dictionary&lt;Int, AsyncStream&lt;Element&gt;.Continuation&gt;()
+  
+  deinit {
+    for continuation in self.dictionary.values {
+      continuation.finish()
+    }
+  }
+}
+
+extension StreamRegistrar {
+  func makeStream() -&gt; AsyncStream&lt;Element&gt; {
+    self.count += 1
+    return self.makeStream(id: self.count)
+  }
+}
+
+extension StreamRegistrar {
+  func yield(_ element: Element) {
+    for continuation in self.dictionary.values {
+      continuation.yield(element)
+    }
+  }
+}
+
+extension StreamRegistrar {
+  private func makeStream(id: Int) -&gt; AsyncStream&lt;Element&gt; {
+    let (stream, continuation) = AsyncStream.makeStream(of: Element.self)
+    continuation.onTermination = { [weak self] termination in
+      guard let self = self else { return }
+      Task {
+        await self.removeContinuation(id: id)
+      }
+    }
+    self.dictionary[id] = continuation
+    return stream
+  }
+}
+
+extension StreamRegistrar {
+  private func removeContinuation(id: Int) {
+    self.dictionary[id] = nil
+  }
+}
+</code></pre>
+<p>The <code>makeStream</code> function returns a new <code>AsyncStream</code> instance and caches it in a <code>Dictionary</code>. The <code>yield</code> function passes a new <code>Element</code> to all cached <code>AsyncStream</code> instances.</p>
+<p>One potential limitation with <code>AsyncStream</code> is the lack of “back pressure”.<sup class="footnote-reference" id="fr-17-1"><a href="#footnote-17">16</a></sup> In situations where many actions are being dispatched to our <code>Store</code> very rapidly, our <code>AsyncStream</code> may “buffer” elements; this might lead to unexpected behavior if that buffer grows very large. One potential workaround might be to specify a <code>BufferingPolicy</code> when we construct our <code>AsyncStream</code>.<sup class="footnote-reference" id="fr-18-1"><a href="#footnote-18">17</a></sup> Another potential workaround might be to use an <code>AsyncAlgorithms.AsyncChannel</code>, which does support back pressure.<sup class="footnote-reference" id="fr-19-1"><a href="#footnote-19">18</a></sup> Since our <code>Streamer</code> protocol delivers a <code>Stream</code> as an <code>associatedtype</code>, we have some flexibility here if we decide to migrate our implementation away from <code>AsyncStream</code> in the future: our <code>Store</code> can deliver an <code>AsyncChannel</code> (or a different <code>AsyncSequence</code> type) and still conform to <code>Streamer</code>.</p>
+<p>We can now update our <code>Store</code> class. Let’s begin with adding an instance of our <code>StreamRegistrar</code>:</p>
+<pre><code class="language-swift">//  Store.swift
+
+@MainActor final public class Store&lt;State, Action&gt; : Sendable where State : Sendable, Action : Sendable {
+  private let registrar = StreamRegistrar&lt;(oldState: State, action: Action)&gt;()
+  
+  private var state: State
+  private let reducer: @Sendable (State, Action) throws -&gt; State
+  
+  public init(
+    initialState state: State,
+    reducer: @escaping @Sendable (State, Action) throws -&gt; State
+  ) {
+    self.state = state
+    self.reducer = reducer
+  }
+}
+</code></pre>
+<p>We can use this <code>registrar</code> instance to adopt the <code>Streamer</code> protocol:</p>
+<pre><code class="language-swift">//  Store.swift
+
+extension Store : Streamer {
+  public func makeStream() -&gt; AsyncStream&lt;(oldState: State, action: Action)&gt; {
+    self.registrar.makeStream()
+  }
+}
+</code></pre>
+<p>The final step is to pass our State and Action to this <code>registrar</code> when an Action is dispatched and our Reducer has returned:</p>
+<pre><code class="language-swift">//  Store.swift
+
+extension Store : Dispatcher {
+  public func dispatch(action: Action) throws {
+    let oldState = self.state
+    self.state = try self.reducer(self.state, action)
+    self.registrar.yield((oldState: oldState, action: action))
+  }
+  
+  public func dispatch(thunk: @Sendable (Store, Store) throws -&gt; Void) rethrows {
+    try thunk(self, self)
+  }
+  
+  public func dispatch(thunk: @Sendable (Store, Store) async throws -&gt; Void) async rethrows {
+    try await thunk(self, self)
+  }
+}
+</code></pre>
+<p>Remember that State is an <em>immutable</em> value: our Reducer does not have the ability to mutate this value in-place; the job of our Reducer is to return a <em>new</em> State value. Value semantics give us local reasoning: we know that <code>oldState</code> really is the “old” State of our system.</p>
+<p>This <code>Store</code> class is small (only about 40 lines of code), but offers us powerful flexibility. With this <code>Store</code> built, we can turn our attention to our UI layer. Our next chapter will build the ability for SwiftUI components to read from and write to our shared mutable state.</p>
+<hr />
+<p>Here is our <code>ImmutableData</code> package, including the tests available on our <code>chapter-01</code> branch:</p>
+<pre><code class="language-text">ImmutableData
+├── Sources
+│   └── ImmutableData
+│       ├── Dispatcher.swift
+│       ├── Selector.swift
+│       ├── Store.swift
+│       ├── StreamRegistrar.swift
+│       └── Streamer.swift
+└── Tests
+    └── ImmutableDataTests
+        └── StoreTests.swift
+</code></pre>
+<p>As we discussed, our tutorials are not intended to teach unit testing. We want to keep our tutorials focused on the <code>ImmutableData</code> architecture and products built from that architecture. We do feel that building infra and products in a way that supports testing is an important goal, but we let our readers choose to write their own tests to accompany the tutorials.</p>
+<p>When you checkout our <code>chapter-01</code> branch, you can see the completed work for this chapter. We also include unit tests. You have the option to review our tests; you can also checkout every <code>chapter</code> branch to see the tests we choose to include for every chapter of our tutorials.</p>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>https://zapier.com/engineering/how-to-build-redux/ <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p>https://github.com/vanvoorden/TDD-Albums-II <a href="#fr-3-1">↩</a></p>
+</li>
+<li id="footnote-4">
+<p>https://developer.apple.com/documentation/swiftdata/adding-and-editing-persistent-data-in-your-app <a href="#fr-4-1">↩</a></p>
+</li>
+<li id="footnote-5">
+<p>https://developer.apple.com/documentation/swiftdata/maintaining-a-local-copy-of-server-data <a href="#fr-5-1">↩</a></p>
+</li>
+<li id="footnote-6">
+<p>https://medium.com/swlh/the-case-for-flux-379b7d1982c6 <a href="#fr-6-1">↩</a></p>
+</li>
+<li id="footnote-7">
+<p>https://medium.com/code-cartoons/a-cartoon-intro-to-redux-3afb775501a6 <a href="#fr-7-1">↩</a></p>
+</li>
+<li id="footnote-8">
+<p>https://redux.js.org/understanding/thinking-in-redux/glossary#state <a href="#fr-8-1">↩</a></p>
+</li>
+<li id="footnote-9">
+<p>https://redux.js.org/understanding/thinking-in-redux/glossary#action <a href="#fr-9-1">↩</a></p>
+</li>
+<li id="footnote-10">
+<p>https://redux.js.org/understanding/thinking-in-redux/glossary#reducer <a href="#fr-10-1">↩</a></p>
+</li>
+<li id="footnote-11">
+<p>https://redux.js.org/understanding/thinking-in-redux/glossary#store <a href="#fr-11-1">↩</a></p>
+</li>
+<li id="footnote-12">
+<p>https://redux.js.org/api/store#dispatchaction <a href="#fr-12-1">↩</a></p>
+</li>
+<li id="footnote-13">
+<p>https://en.wikipedia.org/wiki/Thunk <a href="#fr-13-1">↩</a></p>
+</li>
+<li id="footnote-14">
+<p>https://redux.js.org/usage/side-effects-approaches#thunks <a href="#fr-14-1">↩</a></p>
+</li>
+<li id="footnote-15">
+<p>https://redux.js.org/usage/deriving-data-selectors#calculating-derived-data-with-selectors <a href="#fr-15-1">↩</a></p>
+</li>
+<li id="footnote-16">
+<p>https://redux.js.org/usage/side-effects-approaches#listeners <a href="#fr-16-1">↩</a></p>
+</li>
+<li id="footnote-17">
+<p>https://github.com/swiftlang/swift-evolution/blob/main/proposals/0406-async-stream-backpressure.md <a href="#fr-17-1">↩</a></p>
+</li>
+<li id="footnote-18">
+<p>https://developer.apple.com/documentation/swift/asyncstream/continuation/bufferingpolicy <a href="#fr-18-1">↩</a></p>
+</li>
+<li id="footnote-19">
+<p>https://github.com/apple/swift-async-algorithms/blob/main/Sources/AsyncAlgorithms/AsyncAlgorithms.docc/Guides/Channel.md <a href="#fr-19-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter-00.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter-02.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter-00.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter-02.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

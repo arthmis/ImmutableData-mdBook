@@ -1,0 +1,741 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>AnimalsData - ImmutableData</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">ImmutableData</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="animalsdata"><a class="header" href="#animalsdata">AnimalsData</a></h1>
+<p>One of the realities of the practice of Software Engineering is the inevitable “changing requirements”.<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup> We build an application, customers need a new feature, and we have to build something. Sometimes these customers are external customers: the actual users that paid for our product. Sometimes these customers are internal customers: our product managers or engineering managers.</p>
+<p>Our <code>ImmutableData</code> architecture looks good so far for “greenfield” products: three new sample products we built from scratch. What happens <em>after</em> the product is built? How flexible are these products to adapt to changing requirements?</p>
+<p>Our Animals product was built to save data to a local database. Our experiment will be to build a “next-gen” Animals product. The changing requirements are we now need to support saving data to a remote server. We don’t have to cache data locally; the server will be our “source of truth”.</p>
+<p>In a world where our SwiftUI application is built directly on SwiftData, this is possible using some advanced techniques with <code>DataStore</code>.<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup> This was also possible in Core Data using <code>NSIncrementalStore</code>.<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup> We’re going to take a slightly different approach. We’re not going to update our existing <code>LocalStore</code> to forward its queries and mutations to a server. We’re going to build a <code>RemoteStore</code> and replace our existing <code>LocalStore</code> on app launch.</p>
+<h2 id="category"><a class="header" href="#category">Category</a></h2>
+<p>Our remote server will return JSON. To serialize that JSON to and from <code>Category</code> values, we are going to adopt <code>Codable</code>. Select the <code>AnimalsData</code> package and open <code>Sources/AnimalsData/Category.swift</code>. Add the <code>Codable</code> conformance to our main declaration:</p>
+<pre><code class="language-swift">//  Category.swift
+
+public struct Category: Hashable, Codable, Sendable {
+  public let categoryId: String
+  public let name: String
+  
+  package init(
+    categoryId: String,
+    name: String
+  ) {
+    self.categoryId = categoryId
+    self.name = name
+  }
+}
+</code></pre>
+<h2 id="animal"><a class="header" href="#animal">Animal</a></h2>
+<p>Let’s update <code>Animal</code> to adopt <code>Codable</code>. Open <code>Sources/AnimalsData/Animal.swift</code>. Add the <code>Codable</code> conformance to our main declaration:</p>
+<pre><code class="language-swift">//  Animal.swift
+
+public struct Animal: Hashable, Codable, Sendable {
+  public let animalId: String
+  public let name: String
+  public let diet: Diet
+  public let categoryId: String
+  
+  package init(
+    animalId: String,
+    name: String,
+    diet: Diet,
+    categoryId: String
+  ) {
+    self.animalId = animalId
+    self.name = name
+    self.diet = diet
+    self.categoryId = categoryId
+  }
+}
+</code></pre>
+<p>We also add <code>Codable</code> to the <code>Diet</code> declaration:</p>
+<pre><code class="language-swift">//  Animal.swift
+
+extension Animal {
+  public enum Diet: String, CaseIterable, Hashable, Codable, Sendable {
+    case herbivorous = "Herbivore"
+    case carnivorous = "Carnivore"
+    case omnivorous = "Omnivore"
+  }
+}
+</code></pre>
+<h2 id="remotestore"><a class="header" href="#remotestore">RemoteStore</a></h2>
+<p>Our <code>PersistentSession</code> performs asynchronous queries and mutations on a type that conforms to <code>PersistentSessionPersistentStore</code>. Our <code>PersistentSession</code> does not have any <em>direct</em> knowledge of SwiftData: that knowledge lives in <code>LocalStore</code>. We’re going to build a new type that conforms to <code>PersistentSessionPersistentStore</code>. This type will perform asynchronous queries and mutations against a remote server.</p>
+<p>There’s no “one right way” to design a remote API. This is an interesting topic, but it’s orthogonal to our main goal of teaching <code>ImmutableData</code>. We’re going to build a remote server with an API inspired by GraphQL.<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">4</a></sup> The history of GraphQL is closely tied with the history of Relay.<sup class="footnote-reference" id="fr-5-1"><a href="#footnote-5">5</a></sup> Relay evolved out of the Flux Architecture with an emphasis on retrieving server data.<sup class="footnote-reference" id="fr-6-1"><a href="#footnote-6">6</a></sup> Relay and Redux evolved independently of each other, but they both share a common ancestor: Flux.</p>
+<p>This isn’t meant as a strong opinion about your own products built from <code>ImmutableData</code>. There’s actually nothing in our <code>RemoteStore</code> that will need any direct knowledge of the <code>ImmutableData</code> architecture. If your server engineers build something that looks like “classic REST”, that doesn’t need to block you on shipping with <code>ImmutableData</code>.</p>
+<p>Add a new Swift file under <code>Sources/AnimalsData</code>. Name this file <code>RemoteStore.swift</code>.</p>
+<p>Let’s begin with a type to define our Request. This is the outgoing communication from our client to our server.</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+import Foundation
+
+package struct RemoteRequest: Hashable, Codable, Sendable {
+  package let query: Array&lt;Query&gt;?
+  package let mutation: Array&lt;Mutation&gt;?
+  
+  package init(
+    query: Array&lt;Query&gt;? = nil,
+    mutation: Array&lt;Mutation&gt;? = nil
+  ) {
+    self.query = query
+    self.mutation = mutation
+  }
+}
+</code></pre>
+<p>Our <code>RemoteRequest</code> is constructed with two parameters: an <code>Array</code> of <code>Query</code> values and an <code>Array</code> of <code>Mutation</code> values. We will use <code>Query</code> values to indicate operations to read data and <code>Mutation</code> values to indicate operations to write data.</p>
+<p>We will define two possible queries:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteRequest {
+  package enum Query: Hashable, Codable, Sendable {
+    case categories
+    case animals
+  }
+}
+</code></pre>
+<p>This is easy: one option to request <code>Animal</code> values and one option to request <code>Category</code> values.</p>
+<p>We will define four possible mutations:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteRequest {
+  package enum Mutation: Hashable, Codable, Sendable {
+    case addAnimal(
+      name: String,
+      diet: Animal.Diet,
+      categoryId: String
+    )
+    case updateAnimal(
+      animalId: String,
+      name: String,
+      diet: Animal.Diet,
+      categoryId: String
+    )
+    case deleteAnimal(animalId: String)
+    case reloadSampleData
+  }
+}
+</code></pre>
+<p>This should look familiar: these look a lot like the two queries and four mutations we defined on <code>PersistentSessionPersistentStore</code>.</p>
+<p>There are two more constructors that will make things easier for us when we only need one <code>Query</code> or one <code>Mutation</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteRequest {
+  fileprivate init(query: Query) {
+    self.init(
+      query: [
+        query
+      ]
+    )
+  }
+}
+
+extension RemoteRequest {
+  fileprivate init(mutation: Mutation) {
+    self.init(
+      mutation: [
+        mutation
+      ]
+    )
+  }
+}
+</code></pre>
+<p>Let’s build a type to define our Response. This is the incoming communication from our server to our client.</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+package struct RemoteResponse: Hashable, Codable, Sendable {
+  package let query: Array&lt;Query&gt;?
+  package let mutation: Array&lt;Mutation&gt;?
+  
+  package init(
+    query: Array&lt;Query&gt;? = nil,
+    mutation: Array&lt;Mutation&gt;? = nil
+  ) {
+    self.query = query
+    self.mutation = mutation
+  }
+}
+</code></pre>
+<p>Our <code>RemoteResponse</code> is constructed with two parameters: an <code>Array</code> of <code>Query</code> values and an <code>Array</code> of <code>Mutation</code> values.</p>
+<p>We will define two possible queries:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteResponse {
+  package enum Query: Hashable, Codable, Sendable {
+    case categories(categories: Array&lt;Category&gt;)
+    case animals(animals: Array&lt;Animal&gt;)
+  }
+}
+</code></pre>
+<p>We will define four possible mutations:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteResponse {
+  package enum Mutation: Hashable, Codable, Sendable {
+    case addAnimal(animal: Animal)
+    case updateAnimal(animal: Animal)
+    case deleteAnimal(animal: Animal)
+    case reloadSampleData(
+      animals: Array&lt;Animal&gt;,
+      categories: Array&lt;Category&gt;
+    )
+  }
+}
+</code></pre>
+<p>We also want some <code>Error</code> types if the response from our server is missing data:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteResponse.Query {
+  package struct Error: Swift.Error {
+    package enum Code: Equatable {
+      case categoriesNotFound
+      case animalsNotFound
+    }
+    
+    package let code: Self.Code
+  }
+}
+
+extension RemoteResponse.Mutation {
+  package struct Error: Swift.Error {
+    package enum Code: Equatable {
+      case animalNotFound
+      case sampleDataNotFound
+    }
+    
+    package let code: Self.Code
+  }
+}
+</code></pre>
+<p>Similar to <code>QuakesData.RemoteStore</code>, we’re going to define a protocol for our network session. We don’t want our <code>RemoteStore</code> to explicitly depend on <code>URLSession</code> or any type that performs “real” networking; we want the ability to inject a test-double to return stub data in tests.</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+public protocol RemoteStoreNetworkSession: Sendable {
+  func json&lt;T&gt;(
+    for request: URLRequest,
+    from decoder: JSONDecoder
+  ) async throws -&gt; T where T : Decodable
+}
+</code></pre>
+<p>Here is the main declaration of our <code>RemoteStore</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+final public actor RemoteStore&lt;NetworkSession&gt;: PersistentSessionPersistentStore where NetworkSession : RemoteStoreNetworkSession {
+  private let session: NetworkSession
+  
+  public init(session: NetworkSession) {
+    self.session = session
+  }
+}
+</code></pre>
+<p>We’re going to write a utility to serialize our <code>RemoteRequest</code> to a <code>URLRequest</code> that can be forwarded to our <code>NetworkSession</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  package struct Error : Swift.Error {
+    package enum Code: Equatable {
+      case urlError
+      case requestError
+    }
+    
+    package let code: Self.Code
+  }
+}
+
+extension RemoteStore {
+  private static func networkRequest(remoteRequest: RemoteRequest) throws -&gt; URLRequest {
+    guard
+      let url = URL(string: "http://localhost:8080/animals/api")
+    else {
+      throw Error(code: .urlError)
+    }
+    var networkRequest = URLRequest(url: url)
+    networkRequest.httpMethod = "POST"
+    networkRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    networkRequest.httpBody = try {
+      do {
+        return try JSONEncoder().encode(remoteRequest)
+      } catch {
+        throw Error(code: .requestError)
+      }
+    }()
+    return networkRequest
+  }
+}
+</code></pre>
+<p>In the next chapter, we will use Vapor to build a server that runs on <code>localhost</code>. The <code>URL</code> endpoint will accept a <code>POST</code> request and return JSON.</p>
+<p>We can now add the functions to conform to <code>PersistentSessionPersistentStore</code>. Let’s begin with <code>fetchCategoriesQuery</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func fetchCategoriesQuery() async throws -&gt; Array&lt;Category&gt; {
+    let remoteRequest = RemoteRequest(query: .categories)
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let query = remoteResponse.query,
+      let categories = {
+        let element = query.first { element in
+          if case .categories = element {
+            return true
+          }
+          return false
+        }
+        if case .categories(categories: let categories) = element {
+          return categories
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Query.Error(code: .categoriesNotFound)
+    }
+    return categories
+  }
+}
+</code></pre>
+<p>This might look like a lot of code, but we can think through things step-by-step:</p>
+<ul>
+<li>We construct a <code>RemoteRequest</code> with <code>Query.categories</code>.</li>
+<li>We transform our <code>RemoteRequest</code> to a <code>URLRequest</code>.</li>
+<li>We forward our <code>URLRequest</code> to our <code>NetworkSession</code> and <code>await</code> a <code>RemoteResponse</code>.</li>
+<li>We look inside our <code>RemoteResponse</code> for a <code>Query.categories</code> value. If we found a <code>Query.categories</code> value, we return the <code>Array</code> of <code>Category</code> values returned by our server. If this values was missing, we throw an <code>Error</code>. We can assume that our server would return at most one <code>Query.categories</code> value — we don’t need to code around two different <code>Query.categories</code> values returned in the same <code>RemoteResponse</code>.</li>
+</ul>
+<p>Here is a similar pattern for <code>fetchAnimalsQuery</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func fetchAnimalsQuery() async throws -&gt; Array&lt;Animal&gt; {
+    let remoteRequest = RemoteRequest(query: .animals)
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let query = remoteResponse.query,
+      let animals = {
+        let element = query.first { element in
+          if case .animals = element {
+            return true
+          }
+          return false
+        }
+        if case .animals(animals: let animals) = element {
+          return animals
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Query.Error(code: .animalsNotFound)
+    }
+    return animals
+  }
+}
+</code></pre>
+<p>On app launch, we will perform a <code>fetchCategoriesQuery</code> <em>and</em> a <code>fetchAnimalsQuery</code>. This will be two different network requests. A legit optimization would be to add more code in our <code>Listener</code> to call only one query on app launch; something like an <code>appLaunchQuery</code>. We can then make one network request for <code>Query.categories</code> and <code>Query.animals</code> at the same time: our server would return them both together.</p>
+<p>Mutations will follow a similar pattern. Here is <code>addAnimalMutation</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func addAnimalMutation(
+    name: String,
+    diet: Animal.Diet,
+    categoryId: String
+  ) async throws -&gt; Animal {
+    let remoteRequest = RemoteRequest(
+      mutation: .addAnimal(
+        name: name,
+        diet: diet,
+        categoryId: categoryId
+      )
+    )
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let mutation = remoteResponse.mutation,
+      let animal = {
+        let element = mutation.first { element in
+          if case .addAnimal = element {
+            return true
+          }
+          return false
+        }
+        if case .addAnimal(animal: let animal) = element {
+          return animal
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Mutation.Error(code: .animalNotFound)
+    }
+    return animal
+  }
+}
+</code></pre>
+<p>Here is <code>updateAnimalMutation</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func updateAnimalMutation(
+    animalId: String,
+    name: String,
+    diet: Animal.Diet,
+    categoryId: String
+  ) async throws -&gt; Animal {
+    let remoteRequest = RemoteRequest(
+      mutation: .updateAnimal(
+        animalId: animalId,
+        name: name,
+        diet: diet,
+        categoryId: categoryId
+      )
+    )
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let mutation = remoteResponse.mutation,
+      let animal = {
+        let element = mutation.first { element in
+          if case .updateAnimal = element {
+            return true
+          }
+          return false
+        }
+        if case .updateAnimal(animal: let animal) = element {
+          return animal
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Mutation.Error(code: .animalNotFound)
+    }
+    return animal
+  }
+}
+</code></pre>
+<p>Here is <code>deleteAnimalMutation</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func deleteAnimalMutation(animalId: String) async throws -&gt; Animal {
+    let remoteRequest = RemoteRequest(
+      mutation: .deleteAnimal(animalId: animalId)
+    )
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let mutation = remoteResponse.mutation,
+      let animal = {
+        let element = mutation.first { element in
+          if case .deleteAnimal = element {
+            return true
+          }
+          return false
+        }
+        if case .deleteAnimal(animal: let animal) = element {
+          return animal
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Mutation.Error(code: .animalNotFound)
+    }
+    return animal
+  }
+}
+</code></pre>
+<p>Here is <code>reloadSampleDataMutation</code>:</p>
+<pre><code class="language-swift">//  RemoteStore.swift
+
+extension RemoteStore {
+  public func reloadSampleDataMutation() async throws -&gt; (
+    animals: Array&lt;Animal&gt;,
+    categories: Array&lt;Category&gt;
+  ) {
+    let remoteRequest = RemoteRequest(
+      mutation: .reloadSampleData
+    )
+    let networkRequest = try Self.networkRequest(remoteRequest: remoteRequest)
+    let remoteResponse: RemoteResponse = try await self.session.json(
+      for: networkRequest,
+      from: JSONDecoder()
+    )
+    guard
+      let mutation = remoteResponse.mutation,
+      let (animals, categories) = {
+        let element = mutation.first { element in
+          if case .reloadSampleData = element {
+            return true
+          }
+          return false
+        }
+        if case .reloadSampleData(animals: let animals, categories: let categories) = element {
+          return (animals, categories)
+        }
+        return nil
+      }()
+    else {
+      throw RemoteResponse.Mutation.Error(code: .sampleDataNotFound)
+    }
+    return (animals, categories)
+  }
+}
+</code></pre>
+<p>Over the course of this tutorial, we’ve presented some strong opinions and value-statements about state-management. We feel strongly about these opinions, but it’s important to remember that some of this code was “arbitrary” in the sense that the designs and patterns are orthogonal to our goal of teaching <code>ImmutableData</code>. The <code>ImmutableData</code> has strong opinions about <em>how</em> components should affect transformations on global state, but we don’t always have strong opinions about <em>what</em> that transformation should look like.</p>
+<p>Our <code>LocalStore</code> was built to persist data to our filesystem using SwiftData. We could have chosen Core Data, SQLite, or something else; it is an implementation detail that would not need to influence how we go about building apps on <code>ImmutableData</code>. The decision to choose SwiftData — and the code we wrote to interact with SwiftData — is not meant to sound like an opinion about “the right way” to use <code>ImmutableData</code>.</p>
+<p>Similarly, our <code>RemoteStore</code> is built on <code>URLSession</code> and an endpoint that presents a GraphQL-inspired API. These are arbitrary; your own products might look very different, and that’s ok.</p>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>https://martinfowler.com/distributedComputing/soft.pdf <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>https://developer.apple.com/videos/play/wwdc2024/10138/ <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p>https://nshipster.com/nsincrementalstore/ <a href="#fr-3-1">↩</a></p>
+</li>
+<li id="footnote-4">
+<p>https://graphql.org/learn/ <a href="#fr-4-1">↩</a></p>
+</li>
+<li id="footnote-5">
+<p>https://engineering.fb.com/2015/09/14/core-infra/graphql-a-data-query-language/ <a href="#fr-5-1">↩</a></p>
+</li>
+<li id="footnote-6">
+<p>https://engineering.fb.com/2015/09/14/core-infra/relay-declarative-data-for-react-applications/ <a href="#fr-6-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter-13.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter-15.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter-13.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter-15.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
