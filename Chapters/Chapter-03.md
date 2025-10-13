@@ -5,9 +5,9 @@ Our `ImmutableData` and `ImmutableUI` modules are the “infra” of our project
 Our first sample application product will be simple; it’s the “Hello World” of Redux. Our application is called Counter. All we do is present a UI to increment and decrement an integer.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-03-1.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-03-2.png">
- <img src="../Assets/Chapter-03-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-03-1.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-03-2.png">
+ <img src="Assets/Chapter-03-1.png">
 </picture>
 
 There’s no network connection and no persistent data storage in our filesystem, but this very simple application will help us see the infra actually being used in a product. Once we have an introduction and build our first product, we will see how the `ImmutableData` architecture can scale to more complex products.

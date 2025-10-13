@@ -483,9 +483,9 @@ We use the `debugPrint` function liberally for components in our sample products
 We’re about to build our first component for this product. Our `AnimalEditor` component will be displayed when the user requests to edit an existing `Animal` value or create a new `Animal` value. This is a simple form-style component with options to select a name, a category, and a diet. The `Cancel` button should dismiss the component with no mutations to our global state. The `Save` button should attempt to mutate our global state with the selected parameters.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-08-1.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-08-2.png">
- <img src="../Assets/Chapter-08-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-08-1.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-08-2.png">
+ <img src="Assets/Chapter-08-1.png">
 </picture>
 
 The components we build for this product will be much more complex that what we built for our Counter application. This makes sense: our Data Model is more complex. Before we begin writing code, let’s explain what our approach to components will look like.
@@ -984,9 +984,9 @@ Because our Presenter Component has no dependencies on `ImmutableData`, we can b
 Our `AnimalDetail` component will display the `name`, `category`, and `diet` values of an `Animal`. We also build buttons to edit or delete the `Animal`.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-08-3.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-08-4.png">
- <img src="../Assets/Chapter-08-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-08-3.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-08-4.png">
+ <img src="Assets/Chapter-08-1.png">
 </picture>
 
 We follow a similar pattern: our Root Component constructs a Container Component, our Container Component constructs Presenter Components, and our Presenter Component constructs Presenter Components. We will also leverage standard SwiftUI navigation to construct a Root Component from our Presenter Component.
@@ -1229,9 +1229,9 @@ Here are two Previews of our Presenter Component:
 Our `AnimalList` component will display the `Animal` values for a given `Category.ID` sorted by name. We also construct a button to add a new `Animal` to our `Store`.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-08-5.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-08-6.png">
- <img src="../Assets/Chapter-08-5.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-08-5.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-08-6.png">
+ <img src="Assets/Chapter-08-5.png">
 </picture>
 
 Add a new Swift file under `Sources/AnimalsUI`. Name this file `AnimalList.swift`. Here is our Root Component:
@@ -1528,9 +1528,9 @@ Here are two previews:
 Our `CategoryList` component will display the `Category` values sorted by name. We also construct a button to refresh our application with the sample data built on the initial launch.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-08-7.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-08-8.png">
- <img src="../Assets/Chapter-08-7.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-08-7.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-08-8.png">
+ <img src="Assets/Chapter-08-7.png">
 </picture>
 
 Add a new Swift file under `Sources/AnimalsUI`. Name this file `CategoryList.swift`. Here is our Root Component:

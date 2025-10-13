@@ -539,9 +539,9 @@ Our component tree will follow a similar strategy: common patterns and conventio
 Let’s begin with `QuakeMap`. We construct a `MapKit.Map` to display `Quake` values.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-12-1.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-12-2.png">
- <img src="../Assets/Chapter-12-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-12-1.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-12-2.png">
+ <img src="Assets/Chapter-12-1.png">
 </picture>
 
 A common pattern with SwiftUI is composition: small components are assembled together. Our app is built from `ImmutableData`, but our Presenter Components are still going to be regular SwiftUI. Our `QuakeMap` presenter will display some components that could be defined as subcomponents. The decision to build from `ImmutableData` is orthogonal to the decision to compose small components or construct “one big” component. For now, let’s start with a small subcomponent that will be displayed in our `Map`.
@@ -911,9 +911,9 @@ Support for `MapKit` from Xcode Previews might not work as well as more simple S
 Our `QuakeList` component displays a subset of `Quake` values: the user has the option to filter by date and name. We also have the option to delete `Quake` values from our local database and fetch new values from our remote store.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-12-3.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-12-4.png">
- <img src="../Assets/Chapter-12-3.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-12-3.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-12-4.png">
+ <img src="Assets/Chapter-12-3.png">
 </picture>
 
 Add a new Swift file under `Sources/QuakesUI`. Name this file `QuakeList.swift`. We’re going to begin with some subcomponents needed in our Presenter. Let’s begin with a row component:

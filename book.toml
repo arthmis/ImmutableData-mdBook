@@ -1,0 +1,8 @@
+[book]
+authors = ["ImmutableData"]
+language = "en"
+src = "Chapters"
+title = "ImmutableData"
+
+[build]
+create-missing = false

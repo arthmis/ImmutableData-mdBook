@@ -7,9 +7,9 @@ You’ve seen one example of what `ImmutableData` looks like as a product engine
 Our product will be called Animals. It is a direct clone of the Animals sample application shipped by Apple.[^1] Go ahead and clone the Apple project repo, build the application, and look around to see the functionality. The Apple project supports multiple platforms, but we are going to focus our attention on macOS.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-06-1.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-06-2.png">
- <img src="../Assets/Chapter-06-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-06-1.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-06-2.png">
+ <img src="Assets/Chapter-06-1.png">
 </picture>
 
 Our Animals product is a catalog of animals and animal categories. The set of all animal category values is fixed, but animals can be added, deleted, and edited. Every animal comes with a name, an animal category, and a diet classification (the diet values are also fixed).

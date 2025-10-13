@@ -66,7 +66,7 @@ We measure CPU and memory for every operation using `CollectionsBenchmark` and `
 Let’s start by creating a collection of N elements and then measuring the performance of returning its element count. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-1.png">
+ <img src="Assets/Chapter-19-1.png">
 </picture>
 
 `Dictionary` and `TreeDictionary` both return their element count in constant time: as the size of these collections grows, the time spent to count the elements stays about the same. This is great: this data structure scales well with large data.
@@ -98,7 +98,7 @@ The memory footprint of `Dictionary` and `TreeDictionary` is the same: about 32M
 Let’s create a collection of N elements and then measure the performance of reading one element. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-2.png">
+ <img src="Assets/Chapter-19-2.png">
 </picture>
 
 `Dictionary` and `TreeDictionary` both return the element in constant time. There does look to be a little more “noise” from `TreeDictionary` at large values of N, but we don’t see a linear growth as N scales.
@@ -130,7 +130,7 @@ This looks similar to our operation to count elements. Our total memory footprin
 Let’s create a collection of N elements and then measure the performance of inserting one new element. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-3.png">
+ <img src="Assets/Chapter-19-3.png">
 </picture>
 
 Here is where things start to get interesting. Let’s start with `Dictionary`. Our `Dictionary` is a value type. Our Reducer transforms our global state by returning a *new* immutable value. As discussed in our previous chapter, we can expect `Dictionary` to perform a linear amount of work when we perform a copy with a mutation applied: we “copy-on-write” all N elements to construct a new value.
@@ -168,7 +168,7 @@ Our `TreeDictionary` uses HAMT data structures and structural sharing. In additi
 Let’s create a collection of N elements and then measure the performance of updating one existing element. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-4.png">
+ <img src="Assets/Chapter-19-4.png">
 </picture>
 
 This looks similar to what we saw in our previous operation, except that updating an existing element in `ModelContext` is a `O(n)` operation *before* the save operation takes place. `Dictionary` is still a `O(n)` operation. `TreeDictionary` still performs best at large values of N.
@@ -200,7 +200,7 @@ The memory usage looks similar to our previous results.
 Let’s create a collection of N elements and then measure the performance of deleting one existing element. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-5.png">
+ <img src="Assets/Chapter-19-5.png">
 </picture>
 
 This looks similar to what we saw in our previous operation: `ModelContext` and `Dictionary` both grow linearly and `TreeDictionary` performs best at large values of N.
@@ -232,7 +232,7 @@ The memory usage looks similar to our previous results.
 Let’s create a collection of N elements and then measure the performance of sorting all elements. Here are our results from `CollectionsBenchmark`:
 
 <picture>
- <img src="../Assets/Chapter-19-6.png">
+ <img src="Assets/Chapter-19-6.png">
 </picture>
 
 Sorting is an `O(n log n)` operation. We expect this to grow as the size of our collection grows. We do seem to notice that sorting `Dictionary` and `TreeDictionary` values seems to return an order of magnitude faster than performing a sorted fetch on a `ModelContext`.

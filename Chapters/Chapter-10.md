@@ -7,9 +7,9 @@ Like our Animals product, our Quakes product adds side effects to `ImmutableData
 Go ahead and clone the Apple project repo, build the application, and look around to see the functionality. The Apple project supports multiple platforms, but we are going to focus our attention on macOS.
 
 <picture>
- <source media="(prefers-color-scheme: light)" srcset="../Assets/Chapter-10-1.png">
- <source media="(prefers-color-scheme: dark)" srcset="../Assets/Chapter-10-2.png">
- <img src="../Assets/Chapter-10-1.png">
+ <source media="(prefers-color-scheme: light)" srcset="Assets/Chapter-10-1.png">
+ <source media="(prefers-color-scheme: dark)" srcset="Assets/Chapter-10-2.png">
+ <img src="Assets/Chapter-10-1.png">
 </picture>
 
 The application launches with an empty list of earthquakes and a map. Tapping the refresh button requests the list of recent earthquakes from the US Geological Survey. After those earthquakes are downloaded from USGS, they are saved to a SwiftData store. If we quit the application and run again, we display the cached `Quake` values on app launch.
