@@ -29,5 +29,8 @@
 # Performance
 - [Performance](./Chapter-18.md)
 - [Benchmarks](./Chapter-19.md)
+
+---
+
 # Next Steps
 - [Next Steps](./Chapter-20.md)
