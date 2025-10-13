@@ -12,21 +12,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-ad2775c1.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-611f8a17.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-56612340.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -36,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex.js";
+            window.path_to_searchindex_js = "searchindex-c628d1f8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-103e1490.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -53,7 +52,7 @@
             </div>
         </div>
     </div>
-    <div id="body-container">
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -82,12 +81,12 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
@@ -102,39 +101,39 @@
             }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -142,38 +141,38 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
                         <div class="search-wrapper">
-                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
                             <div class="spinner-wrapper">
-                                <i class="fa fa-spinner fa-spin"></i>
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
                             </div>
                         </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="immutabledata"><a class="header" href="#immutabledata">ImmutableData</a></h1>
 <p>Before we open Xcode and start working, let’s begin with a little strategy and philosophy about what we are trying to build and how we plan to build it.</p>
@@ -193,7 +192,7 @@
 <p>Our <code>ImmutableData</code> infra will deploy to any Apple platform that supports SwiftUI. To save ourselves some time, our sample application products will build SwiftUI optimized only for macOS. Learning how to build SwiftUI in a way that is optimized for multiple platforms is an important skill, but this is orthogonal to our goal of teaching a new way of thinking about state management and data flow. You are welcome to use our macOS sample application products as a starting point if you would like to build SwiftUI products that are also optimized for iOS, iPadOS, tvOS, visionOS, or watchOS.</p>
 </li>
 <li>
-<p>We write code that is testable, but we don’t teach you how to write tests. We like unit testing,[^2]<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">2</a></sup> but we understand that some of you might have different opinions or learning styles when it comes to engineering. Instead of teaching engineers how to build this infra and these products <em>and</em> the tests that go along with them, we give engineers the opportunity to write as many tests as they choose. The <code>main</code> branch and the <code>chapter</code> branches of the <a href="https://github.com/Swift-ImmutableData/ImmutableData-Samples"><code>ImmutableData-Samples</code></a> repo contain the completed tests. You are welcome to reference our tests if you would like to see for yourself how an engineer might test a product built on <code>ImmutableData</code>.</p>
+<p>We write code that is testable, but we don’t teach you how to write tests. We like unit testing,<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup> <sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup> but we understand that some of you might have different opinions or learning styles when it comes to engineering. Instead of teaching engineers how to build this infra and these products <em>and</em> the tests that go along with them, we give engineers the opportunity to write as many tests as they choose. The <code>main</code> branch and the <code>chapter</code> branches of the <a href="https://github.com/Swift-ImmutableData/ImmutableData-Samples"><code>ImmutableData-Samples</code></a> repo contain the completed tests. You are welcome to reference our tests if you would like to see for yourself how an engineer might test a product built on <code>ImmutableData</code>.</p>
 </li>
 <li>
 <p>This project is intended to be completed linearly: from beginning to end. You are welcome to complete every chapter at your own pace, but each chapter will build on what we learned previously. If you skip ahead, you might lose some important context or insight and the tutorial might be more challenging than we intended.</p>
@@ -204,8 +203,8 @@
 <li><code>ImmutableData</code>: This is the “data” infra module to power our <code>ImmutableData</code> architecture. This module builds the <code>Store</code> where we save our global application state.</li>
 <li><code>ImmutableUI</code>: This is the “UI” infra module that we use to read from and write to our <code>Store</code> from SwiftUI.</li>
 <li><code>Counter</code>: This is a sample application product similar to a “Hello World” for our <code>ImmutableData</code> architecture. This application is very simple, but is good practice to see the architecture in action before we build more complex products.</li>
-<li><code>Animals</code>: This is a sample application product cloning the Animals SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">3</a></sup> The application from Apple demonstrates how to read and write model data to a SwiftData store. We rebuild this application using the <code>ImmutableData</code> infra and architecture. In addition to persisting data on disk across app launches, we also demonstrate how the <code>ImmutableData</code> architecture can read and write model data to a remote server.</li>
-<li><code>Quakes</code>: This is a sample application product cloning the Quakes SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-5-1"><a href="#footnote-5">4</a></sup> The application from Apple demonstrates fetching data from a remote server and caching that data locally using SwiftData. We rebuild this application using the <code>ImmutableData</code> infra and architecture.</li>
+<li><code>Animals</code>: This is a sample application product cloning the Animals SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">4</a></sup> The application from Apple demonstrates how to read and write model data to a SwiftData store. We rebuild this application using the <code>ImmutableData</code> infra and architecture. In addition to persisting data on disk across app launches, we also demonstrate how the <code>ImmutableData</code> architecture can read and write model data to a remote server.</li>
+<li><code>Quakes</code>: This is a sample application product cloning the Quakes SwiftUI sample application from Apple.<sup class="footnote-reference" id="fr-5-1"><a href="#footnote-5">5</a></sup> The application from Apple demonstrates fetching data from a remote server and caching that data locally using SwiftData. We rebuild this application using the <code>ImmutableData</code> infra and architecture.</li>
 </ul>
 <p>We’re almost ready to get started. The recommended approach is to clone the <code>ImmutableData-Samples</code> repo and checkout the <code>chapter-00</code> branch. From this commit, you have the option to open <code>Workspace.xcworkspace</code> for a starting point to begin our engineering. The workspace is a collection of modules and application projects. To save ourselves some time and stay focused on teaching the <code>ImmutableData</code> architecture, these modules and application projects are already configured with the correct dependencies between each other. When it is time to add new types to a module, all we have to do is add a new file in the correct place.</p>
 <p>Every chapter in this tutorial is focused on a different module. Think of these like a series of pair-programming sessions. Once you open the Workspace from the <code>ImmutableData-Samples</code> repo, we can focus our attention on the module we work through in that chapter.</p>
@@ -213,7 +212,7 @@
 <h2 id="store"><a class="header" href="#store">Store</a></h2>
 <p>The <code>Store</code> class will save the current state of our data models. Our <code>Store</code> class is a long-lived object. You might think of a <code>Store</code> as behaving similar in some ways to a <code>ModelContext</code> from SwiftData. Unlike <code>ModelContext</code>, we expect applications to build just one <code>Store</code> instance for every app lifecycle, but you can create multiple instances when testing.</p>
 <p>Our <code>Store</code> instance will be our “source of truth” for all global state in our application. This does <em>not</em> mean our <code>Store</code> instance will need to be the source of truth for ephemeral, local, or component state. Building our sample applications will give us practice choosing what state belongs in <code>Store</code> and what state can be saved directly in our SwiftUI component tree.</p>
-<p>Before we write some code, let’s learn a little more about some of the basic types that we use to model and transform our global state over time. Our <code>ImmutableData</code> architecture is inspired by Flux and Redux. While we do not assume any prior experience with Flux and Redux before beginning this tutorial, you might want to familiarize yourself with the basic ideas behind these architectures before we build <code>ImmutableData</code>. We recommend [<em>The Case for Flux</em>]<sup class="footnote-reference" id="fr-6-1"><a href="#footnote-6">5</a></sup> by Dan Abramov and [<em>A Cartoon Intro to Redux</em>]<sup class="footnote-reference" id="fr-7-1"><a href="#footnote-7">6</a></sup> by Lin Clark to learn more.</p>
+<p>Before we write some code, let’s learn a little more about some of the basic types that we use to model and transform our global state over time. Our <code>ImmutableData</code> architecture is inspired by Flux and Redux. While we do not assume any prior experience with Flux and Redux before beginning this tutorial, you might want to familiarize yourself with the basic ideas behind these architectures before we build <code>ImmutableData</code>. We recommend [<em>The Case for Flux</em>]<sup class="footnote-reference" id="fr-6-1"><a href="#footnote-6">6</a></sup> by Dan Abramov and [<em>A Cartoon Intro to Redux</em>]<sup class="footnote-reference" id="fr-7-1"><a href="#footnote-7">7</a></sup> by Lin Clark to learn more.</p>
 <h3 id="state"><a class="header" href="#state">State</a></h3>
 <p>Our <code>Store</code> class is responsible for saving a State value: this is the source of truth for all global state at a moment in time. This data model is a graph of immutable data structures: we build State by composing Swift value types like <code>struct</code> and <code>enum</code>.</p>
 <pre><code class="language-mermaid">flowchart LR
@@ -224,7 +223,7 @@
 <p>In SwiftUI, our View can be thought of as a function of State. Our components define a <code>body</code> property to construct a declarative description of our UI at this moment in time. It is the responsibility of the infra engineer building SwiftUI to map those declarative descriptions to View objects. When our State updates, our component recomputes our <code>body</code> property.</p>
 <p>For this chapter, our State value is where we keep global state. We continue to keep local state saved directly in our component tree. Suppose we were building an application similar to the Contacts application on macOS. A <code>Person</code> data model might represent one person in our application. A customer opening our application would expect changes to their saved contacts to persist across app launches. A customer would also expect that opening their saved contacts in multiple windows would display the same contacts. This implies that our <code>Person</code> data models are what we call global state. While our customer opens their saved contacts in multiple windows, our customer has the ability to display the same contacts in different ways. One window may sort contacts by first name, another window may sort contacts by last name, and another window may filter contact names with a matching substring. These are examples of local state. This state will be saved in our SwiftUI component tree using the conventional patterns (like <code>SwiftUI.State</code> and <code>SwiftUI.Binding</code>) you are already familiar with.</p>
 <p>When we build our sample application products, we will see how we build different State types which are customized for specific product domains. For now, our goal is to build an infra generalized across <em>any</em> State type; we build infra in a way that can be shared across multiple products.</p>
-<p>Our State serves a similar role as the State type in Redux.<sup class="footnote-reference" id="fr-8-1"><a href="#footnote-8">7</a></sup></p>
+<p>Our State serves a similar role as the State type in Redux.<sup class="footnote-reference" id="fr-8-1"><a href="#footnote-8">8</a></sup></p>
 <h3 id="action"><a class="header" href="#action">Action</a></h3>
 <p>In a SwiftUI application using SwiftData, our data models were objects that could be mutated directly from our component tree using imperative logic. Let’s try and “think declaratively” and rebuild our mental model for mapping important events to transformations on our source of truth.</p>
 <p>Using SwiftData, you might build a Contacts application that displays a detail component for one person. This detail component might have the ability to add or edit information on one person. You might have the ability to add or edit an email address, a phone number, or a name. These user events are then mapped at the component level to imperative instructions on the <code>Person</code> reference. Your “functional” and “declarative” programming model for building and updating this component tree with SwiftUI is then paired with a “object-oriented” and “imperative” programming model for building and updating your graph of data models with SwiftData.</p>
@@ -255,7 +254,7 @@
 <p>Our user events, such as a SwiftUI button component being tapped, are instances of Action types, but Action types are not limited to user events. Action types could represent system events like a location alert when moving your device, server events like an incoming push notification or web-socket message, or other events like timers.</p>
 <p>We model Action types as immutable data structures. Our Action types can contain context and payloads that carry information from the component tree. When thinking about Action types, try not to think about Action types as “replacements” for imperative mutations on state. An Action type declares an event that just took place; we map that event to a transformation on state using our next type.</p>
 <p>Similar to State, we build our infra generalized across any Action type; we will see concrete examples of what Action values look like when we build our sample application products.</p>
-<p>Our Action serves a similar role as the Action type in Redux.<sup class="footnote-reference" id="fr-9-1"><a href="#footnote-9">8</a></sup></p>
+<p>Our Action serves a similar role as the Action type in Redux.<sup class="footnote-reference" id="fr-9-1"><a href="#footnote-9">9</a></sup></p>
 <h3 id="reducer"><a class="header" href="#reducer">Reducer</a></h3>
 <p>When our Actions were imperative mutations, the product engineer building the component builds the imperative logic to mutate State directly in the component itself. When our Actions are declarative, we still need some place to define that imperative logic.</p>
 <p>Let’s think back to our mental model for Views: our View can be thought of as a function of State. Let’s think about a similar approach for State. If we pair a State with an Action, let’s construct a function to define the imperative logic we need to transform our State.</p>
@@ -271,7 +270,7 @@
 <p>We can now begin to visualize how the global state of our contacts application is transformed over time. We begin with a State type. This is an immutable value type. Let’s assume every <code>Person</code> in our contacts application is assigned a unique <code>id</code> property. We can then model our global state with a <code>Dictionary</code> where keys are the set of all <code>id</code> properties and values are the set of all <code>Person</code> values.</p>
 <p>We can visualize a person detail component which displays the name of a <code>Person</code> value. Our <code>Person</code> is an immutable value type: unlike a <code>SwiftData.PersistentModel</code>, we don’t have the ability to mutate our global state with imperative logic when the user edits the name in our detail component. Instead, we forward an Action to our Reducer. Our Action tells our Reducer what just happened: “the user did tap the edit person button”. Our Action also tells our Reducer any important information like the <code>id</code> of the <code>Person</code> and new <code>name</code> value. With a <code>Dictionary</code> value as our current source of truth, our Reducer can then transform that source of truth into a new global state: a new <code>Dictionary</code> value.</p>
 <p>Our product engineer will construct the actual Reducer function needed for our product domain. Our infra is generalized across any Reducer function.</p>
-<p>Our Reducer serves a similar role as the Reducer function type in Redux.<sup class="footnote-reference" id="fr-10-1"><a href="#footnote-10">9</a></sup></p>
+<p>Our Reducer serves a similar role as the Reducer function type in Redux.<sup class="footnote-reference" id="fr-10-1"><a href="#footnote-10">10</a></sup></p>
 <h3 id="store-1"><a class="header" href="#store-1">Store</a></h3>
 <p>Our State and Action types are immutable value types. Our Reducer is a pure function with no side effects. Our global state is displayed across multiple components and even multiple windows; we need a long-lived object to save a State value to represent the state of our system at a moment in time. This will be our <code>Store</code> class.</p>
 <pre><code class="language-mermaid">flowchart LR
@@ -292,8 +291,8 @@
 <li>We want to give product and infra engineers the ability to listen as new Action values are dispatched to the <code>Store</code>.</li>
 </ul>
 <p>With these four behaviors, we can build a whole new architecture for delivering global state to SwiftUI. We can build an architecture that is predictable, testable, and scalable.</p>
-<p>Our <code>Store</code> serves a similar role as the <code>Store</code> type in Redux.<sup class="footnote-reference" id="fr-11-1"><a href="#footnote-11">10</a></sup></p>
-<hr />
+<p>Our <code>Store</code> serves a similar role as the <code>Store</code> type in Redux.<sup class="footnote-reference" id="fr-11-1"><a href="#footnote-11">11</a></sup></p>
+<hr>
 <p>We’re ready to start engineering. Let’s open <code>Workspace.xcworkspace</code> and build our first type. Select the <code>ImmutableData</code> package and add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Store.swift</code>:</p>
 <pre><code class="language-text">ImmutableData
 ├── Sources
@@ -345,10 +344,10 @@ extension Store : Dispatcher {
 }
 </code></pre>
 <p>The <code>Dispatcher</code> protocol is at the heart of the <code>ImmutableData</code> architecture. This function is the “funnel” that all transformations on global state must pass through.</p>
-<p>The <code>dispatch(action:)</code> function serves a similar role as the <code>dispatch(action)</code> function in Redux.<sup class="footnote-reference" id="fr-12-1"><a href="#footnote-12">11</a></sup></p>
+<p>The <code>dispatch(action:)</code> function serves a similar role as the <code>dispatch(action)</code> function in Redux.<sup class="footnote-reference" id="fr-12-1"><a href="#footnote-12">12</a></sup></p>
 <p>Consistent with the philosophy from Redux, our Reducer functions are pure functions and free of side effects. Our Reducer functions are also synchronous and blocking. What if we <em>did</em> want to perform some asynchronous work or side effects along with the work our Reducer performs to transform state? How would this architecture scale to products that need to fetch data from a server or persist data to a local database?</p>
 <p>We adopt two different approaches from Redux for managing asynchronous work and side effects: <em>Thunks</em> and <em>Listeners</em>. For now, let’s focus on Thunks; we will cover Listeners in a later section.</p>
-<p>Suppose we build our contacts application to perform a network fetch for saved contacts from a remote server. When the remote server returns an array of contacts, we save those contacts as <code>Person</code> instances in our State. Our Reducer is not an appropriate place for asynchronous logic, we must perform our network fetch before we dispatch an Action value with the contacts returned by our remote server. We still would like a way to define the work to perform a network fetch together with the work to dispatch an Action when that network fetch returns. This is what we think of as a Thunk.<sup class="footnote-reference" id="fr-13-1"><a href="#footnote-13">12</a></sup></p>
+<p>Suppose we build our contacts application to perform a network fetch for saved contacts from a remote server. When the remote server returns an array of contacts, we save those contacts as <code>Person</code> instances in our State. Our Reducer is not an appropriate place for asynchronous logic, we must perform our network fetch before we dispatch an Action value with the contacts returned by our remote server. We still would like a way to define the work to perform a network fetch together with the work to dispatch an Action when that network fetch returns. This is what we think of as a Thunk.<sup class="footnote-reference" id="fr-13-1"><a href="#footnote-13">13</a></sup></p>
 <p>Our <code>Dispatcher</code> currently accepts an Action. What we would like is the ability to also pass a Thunk closure. This closure could perform synchronous or asynchronous work that includes side effects that would not be appropriate for our Reducer. Here is how we define these new functions:</p>
 <pre><code class="language-swift">//  Dispatcher.swift
 
@@ -382,7 +381,7 @@ extension Store : Dispatcher {
 </code></pre>
 <p>Our <code>thunk</code> closures accept two parameters: a <code>Dispatcher</code> and a <code>Selector</code>. Once we define a <code>thunk</code> closure, we can then select slices of state, dispatch actions, and even choose to dispatch new <code>thunk</code> closures.</p>
 <p>Giving our <code>Dispatcher</code> the ability to accept these <code>thunk</code> closures is a powerful alternative to dispatching Action values, but there is a philosophical shift in our thinking taking place that will limit how and where we use this ability. One of our goals in building the <code>ImmutableData</code> architecture is to think declaratively from our UI component tree. Our <code>thunk</code> closures are units of <em>imperative</em> logic. We will see places in our sample application products where we do want this ability, but it will not be from our UI component tree. Our UI component tree will continue to dispatch Action values. Instead of our UI component tree telling our data layer <em>how</em> to behave when an important event occurs, we continue to dispatch Action values to tell our data layer <em>when</em> an important event occurs and <em>what</em> that event was. Before we finish building our <code>Store</code>, we will explore how Listeners will work together with Thunks to factor imperative logic out of our UI component tree.</p>
-<p>Our <code>dispatch(thunk:)</code> functions serve a similar role as the <code>Thunk</code> middleware in Redux.<sup class="footnote-reference" id="fr-14-1"><a href="#footnote-14">13</a></sup></p>
+<p>Our <code>dispatch(thunk:)</code> functions serve a similar role as the <code>Thunk</code> middleware in Redux.<sup class="footnote-reference" id="fr-14-1"><a href="#footnote-14">14</a></sup></p>
 <h2 id="selector"><a class="header" href="#selector">Selector</a></h2>
 <p>Our <code>state</code> is still a private property. We have the ability to transform our State over time with our Reducer, but we also need a way for our UI component tree to select slices of state for displaying to the user. Let’s add this new function in a protocol. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>Selector.swift</code>.</p>
 <p>Here is what our <code>Selector</code> protocol looks like:</p>
@@ -414,7 +413,7 @@ extension Selector {
 }
 </code></pre>
 <p>As a best practice, we should prefer selecting only the slices of state needed for a UI component to display. Selecting more state than necessary might result in performance penalties where components evaluate their <code>body</code> on <code>state</code> transformations that do not display new data.</p>
-<p>Our <code>selector</code> closures serve a similar role as <code>Selector</code> functions in Redux.<sup class="footnote-reference" id="fr-15-1"><a href="#footnote-15">14</a></sup></p>
+<p>Our <code>selector</code> closures serve a similar role as <code>Selector</code> functions in Redux.<sup class="footnote-reference" id="fr-15-1"><a href="#footnote-15">15</a></sup></p>
 <h2 id="streamer"><a class="header" href="#streamer">Streamer</a></h2>
 <p>The final piece to our <code>Store</code> class will be the ability for product and infra engineers to listen as Action values are dispatched to our <code>Store</code>.</p>
 <p>Our contacts application might launch and display an empty <code>List</code> component. To display <code>Person</code> instances in this <code>List</code>, we might need to perform a network fetch. While <code>thunk</code> closures do give us an ability for UI components to perform asynchronous work when an important event occurs, we want to think declaratively: we want to tell our data layer <em>what</em> just happened; not <em>how</em> it should transform State.</p>
@@ -432,7 +431,7 @@ public protocol Streamer&lt;State, Action&gt; : Sendable {
 }
 </code></pre>
 <p>Our <code>makeStream</code> function returns an <code>AsyncSequence</code>. Every element returned by this <code>AsyncSequence</code> is a tuple with a State and an Action. When we dispatch an Action to our <code>Store</code>, we will pass that Action to our Reducer before we notify our <code>Listener</code> types with this <code>Stream</code>. Our <code>Stream</code> elements include the previous State of our system — before we returned from our Reducer — along with the Action that was dispatched. Our listeners will then have the ability to compare the previous State of our system with our current State and perform conditional logic: an example might be checking that a <code>status</code> value has changed from <code>nil</code> to <code>pending</code> before beginning a network fetch.</p>
-<p>Our <code>Streamer</code> serves a similar role as the <code>Listener</code> middleware in Redux.<sup class="footnote-reference" id="fr-16-1"><a href="#footnote-16">15</a></sup></p>
+<p>Our <code>Streamer</code> serves a similar role as the <code>Listener</code> middleware in Redux.<sup class="footnote-reference" id="fr-16-1"><a href="#footnote-16">16</a></sup></p>
 <p>Before we adopt the <code>Streamer</code> in our <code>Store</code> class, we need a helper class for creating new streams and disposing of old streams when they are no longer needed. Add a new Swift file under <code>Sources/ImmutableData</code>. Name this file <code>StreamRegistrar.swift</code>.</p>
 <p>Here is our <code>StreamRegistrar</code> class:</p>
 <pre><code class="language-swift">//  StreamRegistrar.swift
@@ -484,7 +483,7 @@ extension StreamRegistrar {
 }
 </code></pre>
 <p>The <code>makeStream</code> function returns a new <code>AsyncStream</code> instance and caches it in a <code>Dictionary</code>. The <code>yield</code> function passes a new <code>Element</code> to all cached <code>AsyncStream</code> instances.</p>
-<p>One potential limitation with <code>AsyncStream</code> is the lack of “back pressure”.<sup class="footnote-reference" id="fr-17-1"><a href="#footnote-17">16</a></sup> In situations where many actions are being dispatched to our <code>Store</code> very rapidly, our <code>AsyncStream</code> may “buffer” elements; this might lead to unexpected behavior if that buffer grows very large. One potential workaround might be to specify a <code>BufferingPolicy</code> when we construct our <code>AsyncStream</code>.<sup class="footnote-reference" id="fr-18-1"><a href="#footnote-18">17</a></sup> Another potential workaround might be to use an <code>AsyncAlgorithms.AsyncChannel</code>, which does support back pressure.<sup class="footnote-reference" id="fr-19-1"><a href="#footnote-19">18</a></sup> Since our <code>Streamer</code> protocol delivers a <code>Stream</code> as an <code>associatedtype</code>, we have some flexibility here if we decide to migrate our implementation away from <code>AsyncStream</code> in the future: our <code>Store</code> can deliver an <code>AsyncChannel</code> (or a different <code>AsyncSequence</code> type) and still conform to <code>Streamer</code>.</p>
+<p>One potential limitation with <code>AsyncStream</code> is the lack of “back pressure”.<sup class="footnote-reference" id="fr-17-1"><a href="#footnote-17">17</a></sup> In situations where many actions are being dispatched to our <code>Store</code> very rapidly, our <code>AsyncStream</code> may “buffer” elements; this might lead to unexpected behavior if that buffer grows very large. One potential workaround might be to specify a <code>BufferingPolicy</code> when we construct our <code>AsyncStream</code>.<sup class="footnote-reference" id="fr-18-1"><a href="#footnote-18">18</a></sup> Another potential workaround might be to use an <code>AsyncAlgorithms.AsyncChannel</code>, which does support back pressure.<sup class="footnote-reference" id="fr-19-1"><a href="#footnote-19">19</a></sup> Since our <code>Streamer</code> protocol delivers a <code>Stream</code> as an <code>associatedtype</code>, we have some flexibility here if we decide to migrate our implementation away from <code>AsyncStream</code> in the future: our <code>Store</code> can deliver an <code>AsyncChannel</code> (or a different <code>AsyncSequence</code> type) and still conform to <code>Streamer</code>.</p>
 <p>We can now update our <code>Store</code> class. Let’s begin with adding an instance of our <code>StreamRegistrar</code>:</p>
 <pre><code class="language-swift">//  Store.swift
 
@@ -533,7 +532,7 @@ extension Store : Dispatcher {
 </code></pre>
 <p>Remember that State is an <em>immutable</em> value: our Reducer does not have the ability to mutate this value in-place; the job of our Reducer is to return a <em>new</em> State value. Value semantics give us local reasoning: we know that <code>oldState</code> really is the “old” State of our system.</p>
 <p>This <code>Store</code> class is small (only about 40 lines of code), but offers us powerful flexibility. With this <code>Store</code> built, we can turn our attention to our UI layer. Our next chapter will build the ability for SwiftUI components to read from and write to our shared mutable state.</p>
-<hr />
+<hr>
 <p>Here is our <code>ImmutableData</code> package, including the tests available on our <code>chapter-01</code> branch:</p>
 <pre><code class="language-text">ImmutableData
 ├── Sources
@@ -550,8 +549,12 @@ extension Store : Dispatcher {
 <p>As we discussed, our tutorials are not intended to teach unit testing. We want to keep our tutorials focused on the <code>ImmutableData</code> architecture and products built from that architecture. We do feel that building infra and products in a way that supports testing is an important goal, but we let our readers choose to write their own tests to accompany the tutorials.</p>
 <p>When you checkout our <code>chapter-01</code> branch, you can see the completed work for this chapter. We also include unit tests. You have the option to review our tests; you can also checkout every <code>chapter</code> branch to see the tests we choose to include for every chapter of our tutorials.</p>
 <hr>
-<ol class="footnote-definition"><li id="footnote-1">
+<ol class="footnote-definition">
+<li id="footnote-1">
 <p>https://zapier.com/engineering/how-to-build-redux/ <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>https://github.com/eBay/TDD-Albums <a href="#fr-2-1">↩</a></p>
 </li>
 <li id="footnote-3">
 <p>https://github.com/vanvoorden/TDD-Albums-II <a href="#fr-3-1">↩</a></p>
@@ -605,16 +608,17 @@ extension Store : Dispatcher {
 <p>https://github.com/apple/swift-async-algorithms/blob/main/Sources/AsyncAlgorithms/AsyncAlgorithms.docc/Guides/Channel.md <a href="#fr-19-1">↩</a></p>
 </li>
 </ol>
+
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
                             <a rel="prev" href="Chapter-00.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                                <i class="fa fa-angle-left"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
                             <a rel="next prefetch" href="Chapter-02.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
                         <div style="clear: both"></div>
@@ -624,16 +628,21 @@ extension Store : Dispatcher {
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                     <a rel="prev" href="Chapter-00.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                        <i class="fa fa-angle-left"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
                     <a rel="next prefetch" href="Chapter-02.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -642,13 +651,13 @@ extension Store : Dispatcher {
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
 
         <!-- Custom JS scripts -->
 
